@@ -19,7 +19,7 @@ logger = logging.getLogger(__name__)
 # Configure file logging with rotation
 from logging.handlers import RotatingFileHandler
 
-handler = RotatingFileHandler('addon.log', maxBytes=1000000, backupCount=5)
+handler = RotatingFileHandler('/tmp/addon.log', maxBytes=1000000, backupCount=5)
 handler.setLevel(logging.DEBUG)
 formatter = logging.Formatter('%(asctime)s - %(levelname)s - %(message)s')
 handler.setFormatter(formatter)
@@ -762,7 +762,7 @@ def server_error(error):
 @app.route('/logs')
 def fetch_logs():
     try:
-        with open('addon.log', 'r') as log_file:
+        with open('/tmp/addon.log', 'r') as log_file:
             logs = log_file.read()
         return respond_with({'logs': logs})
     except Exception as e:
